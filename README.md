@@ -24,6 +24,28 @@ npm install
 npm start
 ```
 
+## Build Windows .exe
+
+```bash
+npm install
+npm run dist
+```
+
+This writes both Windows x64 artifacts to `dist/`:
+
+- `Vault Token Admin-Setup-1.0.0.exe` — NSIS installer
+- `Vault Token Admin-Portable-1.0.0.exe` — portable executable
+
+Other build commands:
+
+```bash
+npm run dist:installer
+npm run dist:portable
+npm run pack
+```
+
+`npm run pack` creates an unpacked app folder in `dist/win-unpacked` for a local smoke check without producing an installer.
+
 ## Test
 
 ```bash

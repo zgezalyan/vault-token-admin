@@ -1,6 +1,11 @@
 node_modules/
 dist/
 out/
+release/
 *.log
 .DS_Store
 Thumbs.db
+*.exe
+*.blockmap
+builder-debug.yml
+builder-effective-config.yaml

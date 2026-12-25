@@ -1,10 +1,21 @@
 const { app, BrowserWindow, clipboard, ipcMain, safeStorage } = require('electron');
+const fs = require('fs');
 const path = require('path');
 const { createStore } = require('./store');
 const { lookupSelf, renewSelf, normalizeVaultAddress } = require('./vault');
 
+const APP_ID = 'com.vaulttokenadmin.app';
+
 let mainWindow;
 let store;
+
+function resolveIconPath() {
+  const candidates = [
+    path.join(__dirname, '..', 'build', 'icon.png'),
+    path.join(process.resourcesPath, 'icon.png'),
+  ];
+  return candidates.find((candidate) => fs.existsSync(candidate));
+}
 
 function encryptSecret(plainText) {
   if (!safeStorage.isEncryptionAvailable()) {
@@ -156,6 +167,7 @@ function registerIpc() {
 }
 
 function createWindow() {
+  const icon = resolveIconPath();
   mainWindow = new BrowserWindow({
     width: 1320,
     height: 860,
@@ -164,6 +176,7 @@ function createWindow() {
     backgroundColor: '#10161c',
     title: 'Vault Token Admin',
     autoHideMenuBar: true,
+    ...(icon ? { icon } : {}),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -174,6 +187,8 @@ function createWindow() {
 
   mainWindow.loadFile(path.join(__dirname, 'renderer', 'index.html'));
 }
+
+app.setAppUserModelId(APP_ID);
 
 app.whenReady().then(() => {
   store = createStore({

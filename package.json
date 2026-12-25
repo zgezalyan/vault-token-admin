@@ -1,11 +1,18 @@
 {
   "name": "vault-token-admin",
+  "productName": "Vault Token Admin",
   "version": "1.0.0",
   "description": "Desktop app for administrating HashiCorp Vault tokens",
   "main": "src/main.js",
+  "author": "Vault Token Admin",
+  "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "pack": "electron-builder --dir --win --x64",
+    "dist": "electron-builder --win --x64",
+    "dist:installer": "electron-builder --win nsis --x64",
+    "dist:portable": "electron-builder --win portable --x64"
   },
   "keywords": [
     "vault",
@@ -13,9 +20,51 @@
     "tokens",
     "desktop"
   ],
-  "author": "",
-  "license": "MIT",
   "devDependencies": {
-    "electron": "^37.2.0"
+    "electron": "^37.2.0",
+    "electron-builder": "^26.18.1"
+  },
+  "build": {
+    "appId": "com.vaulttokenadmin.app",
+    "productName": "Vault Token Admin",
+    "copyright": "Copyright © 2026 Vault Token Admin",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Vault Token Admin",
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "${productName}-Portable-${version}.${ext}"
+    }
   }
 }

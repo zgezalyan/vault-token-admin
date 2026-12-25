@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:;"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vault Token Admin</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">V</div>
+          <div>
+            <h1>Vault Token Admin</h1>
+            <p>Profiles, folders, and token lifetime</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn ghost" id="edit-profile-btn" disabled>Edit profile</button>
+          <button class="btn danger" id="delete-profile-btn" disabled>Delete profile</button>
+          <button class="btn primary" id="new-profile-btn">New profile</button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <aside class="pane profiles-pane">
+          <div class="pane-head">
+            <h2>Profiles</h2>
+          </div>
+          <div id="profile-list" class="stack"></div>
+        </aside>
+
+        <aside class="pane folders-pane">
+          <div class="pane-head">
+            <h2>Folders</h2>
+            <div class="row-actions">
+              <button class="icon-btn" id="rename-folder-btn" title="Rename folder" disabled>✎</button>
+              <button class="icon-btn" id="delete-folder-btn" title="Delete folder" disabled>−</button>
+              <button class="icon-btn" id="new-folder-btn" title="New folder" disabled>+</button>
+            </div>
+          </div>
+          <div id="folder-list" class="stack"></div>
+        </aside>
+
+        <main class="pane tokens-pane">
+          <div class="pane-head">
+            <div>
+              <h2 id="tokens-title">Tokens</h2>
+              <p id="tokens-subtitle" class="muted">Select a folder to view tokens</p>
+            </div>
+            <button class="btn primary" id="new-token-btn" disabled>Add token</button>
+          </div>
+          <div id="token-list" class="token-list"></div>
+        </main>
+
+        <section class="pane details-pane">
+          <div class="pane-head">
+            <h2>Token details</h2>
+          </div>
+          <div id="token-details" class="details-empty">Select a token to inspect its properties.</div>
+        </section>
+      </div>
+    </div>
+
+    <div id="banner" class="banner hidden" role="status"></div>
+
+    <div id="modal-root" class="modal-root hidden">
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal" role="dialog" aria-modal="true">
+        <h3 id="modal-title"></h3>
+        <form id="modal-form"></form>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
